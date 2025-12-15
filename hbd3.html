@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Vrai Cadeau !</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cairo:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(120deg, #fce4ec, #e0f7fa);
+            margin: 0;
+            padding: 40px;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .container {
+            display: flex;
+            gap: 40px;
+            max-width: 1200px;
+            width: 90%;
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Styles de la Partie Gauche (inchangés) */
+        .left-part {
+            flex: 1;
+            padding-right: 40px;
+            border-right: 1px dashed #ffc0cb;
+            text-align: center;
+            position: relative;
+        }
+        
+        .image-frame {
+            width: 250px;
+            height: 300px;
+            margin: 0 auto 30px;
+            border-radius: 50% 50% 10% 10%;
+            padding: 10px;
+            background: radial-gradient(#fff, #f8bbd0);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 5px solid #e91e63;
+        }
+        .main-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50% 50% 10% 10%;
+            background-size: cover;
+            background-position: center top;
+            /* REMPLACER L'URL ci-dessous par votre image */
+            background-image: url(im4.jpg); 
+            animation: zoomIn 2s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .main-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            color: #d81b60;
+            font-weight: 700;
+            margin-bottom: 40px;
+            animation: slideUp 1.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Conteneur des messages d'amour */
+        #love-messages {
+            min-height: 250px;
+            position: relative;
+            overflow: hidden;
+            border: 1px dashed #ffc0cb;
+            border-radius: 10px;
+            touch-action: none; /* Important pour les appareils tactiles */
+        }
+        
+        /* Style des boîtes de message */
+        .love-box {
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s, transform 1s, box-shadow 0.3s;
+            padding: 8px 15px;
+            border-radius: 15px;
+            background: #ffe0f2;
+            border: 2px solid #ff80ab;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            font-size: 1em;
+            font-family: 'Cairo', sans-serif;
+            color: #880e4f;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: grab; /* Curseur indiquant qu'on peut prendre l'élément */
+            z-index: 50; /* S'assurer qu'ils sont au-dessus de tout */
+        }
+        .love-box:hover {
+            box-shadow: 0 5px 15px rgba(255, 128, 171, 0.5);
+        }
+        .love-box.dragging {
+            cursor: grabbing;
+            z-index: 100; /* Assurer que la boîte déplacée est au-dessus des autres */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); /* Ombre plus prononcée lors du glisser */
+            transition: none; /* Désactiver la transition pour le mouvement fluide */
+        }
+
+
+        /* Styles de la Partie Droite (inchangés) */
+        .right-part {
+            flex: 1;
+            padding-left: 40px;
+            text-align: center;
+        }
+        .right-part h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #880e4f;
+            font-size: 3em;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+        
+        .form-container {
+            position: relative;
+            background: #fffafa;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 3px solid #f06292;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 1.1em;
+            box-sizing: border-box;
+            background-color: #ffebee;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #f06292;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        .send-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.4em;
+            background: linear-gradient(45deg, #e91e63, #f06292);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+        .send-button:hover {
+            background: linear-gradient(45deg, #f06292, #e91e63);
+            transform: scale(1.02);
+        }
+
+        #thank-you-message {
+            display: none;
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.5em;
+            padding: 50px 0;
+            animation: fadeIn 1s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="left-part">
+            <div class="image-frame">
+                <div class="main-image"></div>
+            </div>
+            <p class="main-message">
+               fch mzlt testanaa !! i swear ly ena ahsn cadeau tnjm tekhouh f hytk Take care of it and don't lose it 🙃🤭ena hny nsshtk w nty ala kyfk lmouhm Happy Birthday, my everything 🤍🎂
+The universe chose the 2nd to bring you into this world —
+and the same number chose me when our love began.
+Since that day, my heart has only known one direction: you.
+
+Loving you feels like home, like peace after a long storm.
+Your voice calms me, your smile saves me, your love completes me.
+You are not just my boyfriend — you are my miracle, my forever, my safest place.
+
+If I could make a wish today, it would be this:
+may life be gentle with you, may your dreams chase you,
+and may my love always find its way back to your heart.
+
+I don’t want a lifetime without you.
+I want every lifetime with you.
+
+Happy Birthday to the man my soul chose.
+Always you. Forever us. ❤️
+            </p>
+            <div id="love-messages">
+                </div>
+        </div>
+
+        <div class="right-part">
+            <h2>Tell me everything from ur hurt.. honestly , just for me </h2>
+            
+            <div class="form-container">
+                <form id="message-form" action="https://formspree.io/f/xwpgzqbn" method="POST">
+                    
+                    <textarea name="message" id="user-message" placeholder="Écris ton message secret ici..." required></textarea>
+                    <input type="hidden" name="_subject" value="💌 Message d'Anniversaire Secret pour W.A.">
+
+                    <button type="submit" class="send-button">send hbb 💌</button>
+                </form>
+            </div>
+            
+            <p id="thank-you-message">
+                Merci, ton message est parti directement dans mon cœur et ma boîte mail ! ❤️
+            </p>
+            
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            'nhbk barchaaaa y rouhy',
+            'rby ykhlyk leya',
+            'rby ytyk ala 9d 9lbk hbyby',
+            'long vie doudy',
+            'i wish u all the best',
+            'l39ba lbarcha snyn hbyyy',
+            'ti amo',
+            'je t\'aime',
+            'i love uuu Mooreee than u think wllh',
+            'yee cuuuute 😚',
+            'kisses 💋',
+            'big hug 🤗'
+        ];
+
+        const messagesContainer = document.getElementById('love-messages');
+        
+        // Variables pour la fonctionnalité Drag and Drop
+        let activeItem = null;
+        let currentX;
+        let currentY;
+        let initialX;
+        let initialY;
+        let xOffset = 0;
+        let yOffset = 0;
+
+
+        // Fonction pour gérer le début du glisser (clic ou touch-start)
+        function dragStart(e) {
+            if (e.type === "touchstart") {
+                initialX = e.touches[0].clientX - xOffset;
+                initialY = e.touches[0].clientY - yOffset;
+            } else {
+                initialX = e.clientX - xOffset;
+                initialY = e.clientY - yOffset;
+            }
+
+            if (e.target.className.includes("love-box")) {
+                activeItem = e.target;
+                activeItem.classList.add('dragging');
+                // Désactiver la transition pour un mouvement fluide
+                activeItem.style.transition = 'none'; 
+            }
+        }
+
+        // Fonction pour gérer le déplacement
+        function drag(e) {
+            if (activeItem == null) {
+                return;
+            }
+
+            e.preventDefault();
+
+            if (e.type === "touchmove") {
+                currentX = e.touches[0].clientX - initialX;
+                currentY = e.touches[0].clientY - initialY;
+            } else {
+                currentX = e.clientX - initialX;
+                currentY = e.clientY - initialY;
+            }
+
+            xOffset = currentX;
+            yOffset = currentY;
+
+            // Appliquer la nouvelle position
+            setTranslate(currentX, currentY, activeItem);
+        }
+
+        // Fonction pour gérer la fin du glisser (relâchement ou touch-end)
+        function dragEnd(e) {
+            if (activeItem) {
+                activeItem.classList.remove('dragging');
+                // Réactiver la transition (sauf pour le transform)
+                activeItem.style.transition = 'opacity 1s, box-shadow 0.3s'; 
+            }
+            initialX = currentX;
+            initialY = currentY;
+            activeItem = null;
+        }
+
+        // Fonction utilitaire pour appliquer la transformation CSS
+        function setTranslate(xPos, yPos, el) {
+            // NOTE: Nous déplaçons l'élément par translation, ce qui est meilleur pour la performance.
+            // On conserve ici la position initiale donnée par le JS d'apparition
+            el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0)`;
+        }
+
+
+        // --- Gestion de l'Apparition des Messages ---
+
+        // Événements globaux pour le Drag and Drop
+        document.addEventListener("touchstart", dragStart, false);
+        document.addEventListener("touchend", dragEnd, false);
+        document.addEventListener("touchmove", drag, false);
+
+        document.addEventListener("mousedown", dragStart, false);
+        document.addEventListener("mouseup", dragEnd, false);
+        document.addEventListener("mousemove", drag, false);
+
+
+        // Script d'apparition des messages (Partie Gauche)
+        setTimeout(() => {
+            const containerRect = messagesContainer.getBoundingClientRect();
+            messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    const msgElement = document.createElement('div');
+                    msgElement.className = 'love-box';
+                    msgElement.textContent = msg;
+
+                    // Positionnement aléatoire initial dans le conteneur
+                    const maxX = containerRect.width - 200; 
+                    const maxY = containerRect.height - 50; 
+                    
+                    const randomX = Math.random() * maxX;
+                    const randomY = Math.random() * maxY;
+                    const randomRotation = Math.random() * 6 - 3;
+
+                    // Les styles 'left' et 'top' définissent la position de base
+                    msgElement.style.left = `${randomX}px`;
+                    msgElement.style.top = `${randomY}px`;
+                    
+                    // Transformation initiale (cachée)
+                    msgElement.style.transform = `translateY(20px) rotate(${randomRotation}deg) scale(0.8)`;
+                    messagesContainer.appendChild(msgElement);
+
+                    // Animation d'apparition
+                    setTimeout(() => {
+                        msgElement.style.opacity = 1;
+                        // La transformation finale lors de l'apparition est juste la rotation.
+                        // La translation pour le Drag and Drop sera gérée par les variables xOffset/yOffset
+                        msgElement.style.transform = `rotate(${randomRotation}deg) scale(1)`; 
+                        
+                        // Initialiser les offsets de drag avec la position de base
+                        // Cette partie est essentielle pour que le glisser-déposer fonctionne correctement
+                        msgElement.xOffset = 0;
+                        msgElement.yOffset = 0;
+
+                    }, 10);
+                    
+                }, index * 800); 
+            });
+        }, 2000); 
+
+        // Script Formspree (Partie Droite)
+        const form = document.getElementById('message-form');
+        const thankYou = document.getElementById('thank-you-message');
+        const formContainer = document.querySelector('.form-container');
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const data = new FormData(e.target);
+            
+            try {
+                const response = await fetch(e.target.action, {
+                    method: form.method,
+                    body: data,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    formContainer.style.display = 'none';
+                    thankYou.style.display = 'block';
+                } else {
+                    alert("Oups! Il y a eu un problème lors de l'envoi du message. Vérifie ta connexion.");
+                }
+            } catch (error) {
+                console.error('Erreur lors de l\'envoi:', error);
+                alert("Erreur de connexion : Impossible d'envoyer le message.");
+            }
+        });
+    </script>
+</body>
+</html>

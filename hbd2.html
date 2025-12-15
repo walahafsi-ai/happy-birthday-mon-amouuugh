@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ur gift !</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+        body {
+            font-family: 'Great Vibes', cursive;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #2c3e50, #34495e); /* Nuit/Mystère */
+            position: relative;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Ambiance Bougies et Lumière */
+        .candles-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 100%, rgba(255, 200, 0, 0.1), transparent 70%);
+            z-index: 1;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 0;
+            width: 5px;
+            height: 50px;
+            background: #f5deb3;
+            box-shadow: 0 0 10px rgba(255, 255, 200, 0.8);
+        }
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: -2.5px;
+            width: 10px;
+            height: 15px;
+            background: #ffecb3;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 10px #ffc107, 0 0 20px #ff9800;
+            animation: flicker 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* Contenu du milieu */
+        .content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .title {
+            font-size: 3.5em;
+            margin-bottom: 50px;
+            color: #ffeb3b;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+            animation: swing 3s ease-in-out infinite alternate;
+        }
+        @keyframes swing {
+            from { transform: rotate(1deg); }
+            to { transform: rotate(-1deg); }
+        }
+
+        #gift-box-link {
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        #gift-box {
+            width: 250px;
+            height: 200px;
+            background-color: #c62828; /* Base Rouge Passion */
+            margin: 0 auto;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            animation: float-gift 4s ease-in-out infinite;
+        }
+        #gift-box:hover {
+            transform: scale(1.1) translateY(-10px);
+        }
+        @keyframes float-gift {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Rubans (Or Brillant) */
+        #gift-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 100%;
+            background: linear-gradient(to right, #ffeb3b, #ffc107, #ffeb3b);
+        }
+        #gift-box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(to bottom, #ffeb3b, #ffc107, #ffeb3b);
+        }
+        /* Nœud */
+        .bow {
+            width: 100px;
+            height: 100px;
+            background: #ffecb3;
+            border-radius: 50%;
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            border: 5px solid #ffcc80;
+            animation: bounce 1s ease-out infinite alternate;
+        }
+        @keyframes bounce {
+            from { top: -50px; }
+            to { top: -45px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="candles-bg">
+        <script>
+            const numCandles = 15;
+            const bg = document.querySelector('.candles-bg');
+            for (let i = 0; i < numCandles; i++) {
+                const candle = document.createElement('div');
+                candle.classList.add('candle');
+                candle.style.left = `${Math.random() * 90 + 5}vw`;
+                candle.style.opacity = 0.5 + Math.random() * 0.5;
+                candle.style.bottom = `${Math.random() * 20}px`;
+                candle.innerHTML = '<div class="flame"></div>';
+                bg.appendChild(candle);
+            }
+        </script>
+    </div>
+
+    <div class="content">
+        <p class="title"> aya hel hel <br>
+            Clique sur le cadeau pour la surprise ! <br>
+        it's made with love <br>
+        i hope u like it 
+    </p>
+
+        <a href="hbd3.html" id="gift-box-link">
+            <div id="gift-box">
+                <div class="bow"></div>
+            </div>
+        </a>
+    </div>
+
+</body>
+</html>
